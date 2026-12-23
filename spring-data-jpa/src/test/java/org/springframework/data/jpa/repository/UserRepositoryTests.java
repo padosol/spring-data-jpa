@@ -2078,6 +2078,18 @@ class UserRepositoryTests {
 		assertThat(secondPage.getContent()).contains(youngest3);
 	}
 
+	@Test // DATAJPA-551
+	void limitedQueryConsidersSmallerPageSize() {
+
+		flushTestUsers();
+
+		Page<User> firstPage = repository.findFirst3UsersBy(PageRequest.of(0, 2, ASC, "age"));
+		assertThat(firstPage).containsExactly(firstUser, fourthUser);
+
+		Page<User> secondPage = repository.findFirst3UsersBy(PageRequest.of(1, 2, ASC, "age"));
+		assertThat(secondPage).doesNotContain(firstUser, fourthUser).startsWith(secondUser);
+	}
+
 	@Test // DATAJPA-912
 	void pageableQueryReportsTotalFromResult() {
 

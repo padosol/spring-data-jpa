@@ -182,7 +182,7 @@ public class AotRepositoryFragmentSupport {
 			}
 		}
 
-		query.setMaxResults(maxResults);
+		query.setMaxResults(Math.min(query.getMaxResults(), maxResults));
 	}
 
 	@SuppressWarnings({ "NullAway", "removal" })

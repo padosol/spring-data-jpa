@@ -280,7 +280,7 @@ public class PartTreeJpaQuery extends AbstractJpaQuery {
 					}
 				}
 
-				query.setMaxResults(tree.getMaxResults());
+				query.setMaxResults(Math.min(query.getMaxResults(), tree.getMaxResults()));
 			}
 
 			if (tree.isExistsProjection()) {
